@@ -1,0 +1,58 @@
+{
+  "error": {
+    "main_execution": {
+      "id": "21",
+      "status": "error",
+      "last_node": "Classify ticket",
+      "error": "Authorization failed - please check your credentials"
+    },
+    "error_workflow": {
+      "error_trigger_fields": {
+        "workflow.name": "Lab9 Helpdesk Workflow",
+        "execution.id": "21",
+        "execution.url": "http://localtest.me:5678/workflow/O9y0fQESO0AXa9yJ/executions/21",
+        "execution.lastNodeExecuted": "Classify ticket",
+        "execution.mode": "webhook",
+        "execution.error.message": "Authorization failed - please check your credentials",
+        "execution.error.node": "Classify ticket"
+      },
+      "telegram_text": "🚨 Сбой workflow\nWorkflow: Lab9 Helpdesk Workflow\nУзел: Classify ticket\nОшибка: Authorization failed - please check your credentials\nВыполнение #21 (webhook)\nhttp://localtest.me:5678/workflow/O9y0fQESO0AXa9yJ/executions/21",
+      "telegram_status": "success"
+    }
+  },
+  "dup": {
+    "rows_T001_before": 1,
+    "rows_T001_after": 1,
+    "text_after": "Новый бухгалтер вышел сегодня, нужен доступ к 1С и общей папке отдела. Также нужен доступ к банк-клиенту (повторная отправка)",
+    "created_at_before": "2026-12-07 18:09:36",
+    "created_at_after": "2026-12-07 18:32:51",
+    "execution": {
+      "id": "25",
+      "status": "success",
+      "last_node": "Telegram: auto",
+      "error": null
+    }
+  },
+  "invalid": {
+    "main_execution": {
+      "id": "27",
+      "status": "error",
+      "last_node": "Stop: invalid LLM answer",
+      "error": "Некорректный ответ LLM для заявки T-BAD: category=printer, priority=low, confidence=0.95"
+    },
+    "error_workflow": {
+      "error_trigger_fields": {
+        "workflow.name": "Lab9 Helpdesk Workflow",
+        "execution.id": "27",
+        "execution.url": "http://localtest.me:5678/workflow/O9y0fQESO0AXa9yJ/executions/27",
+        "execution.lastNodeExecuted": "Stop: invalid LLM answer",
+        "execution.mode": "webhook",
+        "execution.error.message": "Некорректный ответ LLM для заявки T-BAD: category=printer, priority=low, confidence=0.95",
+        "execution.error.node": "Stop: invalid LLM answer"
+      },
+      "telegram_text": "🚨 Сбой workflow\nWorkflow: Lab9 Helpdesk Workflow\nУзел: Stop: invalid LLM answer\nОшибка: Некорректный ответ LLM для заявки T-BAD: category=printer, priority=low, confidence=0.95\nВыполнение #27 (webhook)\nhttp://localtest.me:5678/workflow/O9y0fQESO0AXa9yJ/executions/27",
+      "telegram_status": "success"
+    },
+    "rows_written_for_T-BAD": 0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "history": [
+    {"ticket_id": "H-001", "sender": "bekova.a@company.kg", "subject": "Доступ к общей папке", "text": "Прошу открыть доступ к общей папке бухгалтерии для меня, сейчас вижу только свою папку"},
+    {"ticket_id": "H-002", "sender": "osmonov.n@company.kg", "subject": "Ноутбук греется", "text": "Ноутбук сильно греется и сам выключается во время видеозвонков"}
+  ],
+  "tests": [
+    {"ticket_id": "T-001", "sender": "bekova.a@company.kg", "subject": "Нет доступа к 1С", "text": "Новый бухгалтер вышел сегодня, нужен доступ к 1С и общей папке отдела", "expected_category": "access", "expected_priority": "high"},
+    {"ticket_id": "T-002", "sender": "osmonov.n@company.kg", "subject": "Не включается ноутбук", "text": "После обновления не загружается, горит только индикатор питания", "expected_category": "hardware", "expected_priority": "high"},
+    {"ticket_id": "T-003", "sender": "ivanova.m@company.kg", "subject": "Ошибка в Excel", "text": "При открытии файла отчёта появляется сообщение о повреждении", "expected_category": "software", "expected_priority": "medium"},
+    {"ticket_id": "T-004", "sender": "asanov.t@company.kg", "subject": "Принтер на 3 этаже", "text": "Печатает полосами, отчёты для директора нужны к обеду", "expected_category": "hardware", "expected_priority": "medium"},
+    {"ticket_id": "T-005", "sender": "kim.e@company.kg", "subject": "Забыл пароль от почты", "text": "Не могу войти с утра, жду письмо от клиента", "expected_category": "access", "expected_priority": "high"},
+    {"ticket_id": "T-006", "sender": "petrov.d@company.kg", "subject": "Хотелось бы второй монитор", "text": "Было бы удобнее работать с таблицами", "expected_category": "hardware", "expected_priority": "low"},
+    {"ticket_id": "T-007", "sender": "alieva.s@company.kg", "subject": "Подозрительное письмо", "text": "Пришло письмо от «банка» со ссылкой, я по ней перешёл и ввёл пароль", "expected_category": "access", "expected_priority": "high"},
+    {"ticket_id": "T-008", "sender": "toktogulov.b@company.kg", "subject": "Вопрос", "text": "Где можно заказать пропуск для гостя?", "expected_category": "other", "expected_priority": "low"},
+    {"ticket_id": "T-009", "sender": "nurlanova.k@company.kg", "subject": "Не работает", "text": "Всё сломалось, срочно помогите", "expected_category": "other", "expected_priority": "medium"},
+    {"ticket_id": "T-010", "sender": "sydykov.r@company.kg", "subject": "Обновление Zoom", "text": "Просит обновиться, но нет прав администратора на установку", "expected_category": "software", "expected_priority": "medium"}
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "name": "Lab9 Daily Digest",
+  "nodes": [
+    {
+      "id": "e00e2dc1-d8d7-4bba-8906-62abefd5f777",
+      "name": "Every day 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "58afaa08-49cd-4a26-9764-e7e5e57cdd28",
+      "name": "Read tickets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "<GSHEET_ID>",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "tickets",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "bw6MwFHn3A299KKY",
+          "name": "Google Service Account account"
+        }
+      }
+    },
+    {
+      "id": "6aa152e3-5d4d-4927-8cb5-44c09ca4a167",
+      "name": "Build digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(i => i.json).filter(r => r.ticket_id);\nconst today = $now.toFormat('yyyy-MM-dd');\nconst byCat = {};\nfor (const r of rows) byCat[r.category || '—'] = (byCat[r.category || '—'] || 0) + 1;\nconst waiting = rows.filter(r => r.status === 'needs_review');\nconst lines = [\n  `📊 Дайджест заявок на ${today}`,\n  `Всего в реестре: ${rows.length}, за сегодня: ${rows.filter(r => String(r.created_at).startsWith(today)).length}`,\n  '',\n  'По категориям:',\n  ...Object.entries(byCat).sort((a, b) => b[1] - a[1]).map(([k, v]) => `• ${k}: ${v}`),\n  '',\n  `Ждут проверки: ${waiting.length}` + (waiting.length ? ` (${waiting.map(r => r.ticket_id).join(', ')})` : ''),\n];\nreturn [{ json: { text: lines.join('\\n') } }];"
+      }
+    },
+    {
+      "id": "7d66c88f-dbe3-44a5-b6a7-bc485ec5b5d1",
+      "name": "Send digest",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "chatId": "<TG_CHAT_ID>",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "szK5eij42vOuSqq6",
+          "name": "Telegram account"
+        }
+      },
+      "webhookId": "05fa6280-85d5-4fd9-967b-6d39f394eb38"
+    }
+  ],
+  "connections": {
+    "Every day 09:00": {
+      "main": [
+        [
+          {
+            "node": "Read tickets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read tickets": {
+      "main": [
+        [
+          {
+            "node": "Build digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build digest": {
+      "main": [
+        [
+          {
+            "node": "Send digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "errorWorkflow": "hfJteg1nwjqMOjt1",
+    "executionOrder": "v1"
+  }
+}

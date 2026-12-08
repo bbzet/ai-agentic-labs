@@ -1,0 +1,59 @@
+{
+  "name": "Lab9 Error Handler",
+  "nodes": [
+    {
+      "id": "d5acc267-330f-4991-bd8f-88d88375a8b7",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "caf9c459-2493-472d-998e-bc1066a48e50",
+      "name": "Notify admin",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "chatId": "<TG_CHAT_ID>",
+        "text": "=🚨 Сбой workflow\nWorkflow: {{ $json.workflow.name }}\nУзел: {{ $json.execution.lastNodeExecuted }}\nОшибка: {{ $json.execution.error.message }}\nВыполнение #{{ $json.execution.id }} ({{ $json.execution.mode }})\n{{ $json.execution.url }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "szK5eij42vOuSqq6",
+          "name": "Telegram account"
+        }
+      },
+      "webhookId": "31b52246-f21b-4a21-8c69-3442cc9807ff"
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Notify admin",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

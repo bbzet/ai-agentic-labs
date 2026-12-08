@@ -1,0 +1,22 @@
+[
+  {
+    "execution_id": "43",
+    "status": "waiting",
+    "ticket_id": "T-009",
+    "category": "other",
+    "priority": "medium",
+    "confidence": 0.3,
+    "summary": "Не указаны система, устройство и характер проблемы, требуется уточнение.",
+    "related_ticket": null,
+    "tools_called": null,
+    "branch": "needs_review",
+    "llm_seconds": 1.8,
+    "workflow_seconds": 17.41,
+    "wall_seconds": null,
+    "error": null,
+    "expected_category": "other",
+    "expected_priority": "medium",
+    "category_ok": true,
+    "priority_ok": true
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "execution_id": "36",
+    "status": "success",
+    "ticket_id": "H-001",
+    "category": "access",
+    "priority": "medium",
+    "confidence": 0.95,
+    "summary": "Запрос на предоставление доступа к общей папке бухгалтерии.",
+    "related_ticket": null,
+    "tools_called": null,
+    "branch": "auto",
+    "llm_seconds": 3.08,
+    "workflow_seconds": 11.32,
+    "wall_seconds": 11.35,
+    "error": null,
+    "expected_category": null,
+    "expected_priority": null,
+    "category_ok": null,
+    "priority_ok": null
+  },
+  {
+    "execution_id": "37",
+    "status": "success",
+    "ticket_id": "H-002",
+    "category": "hardware",
+    "priority": "medium",
+    "confidence": 0.95,
+    "summary": "Ноутбук сильно греется и выключается во время видеозвонков, что мешает работе.",
+    "related_ticket": null,
+    "tools_called": null,
+    "branch": "auto",
+    "llm_seconds": 1.28,
+    "workflow_seconds": 14.61,
+    "wall_seconds": 14.65,
+    "error": null,
+    "expected_category": null,
+    "expected_priority": null,
+    "category_ok": null,
+    "priority_ok": null
+  }
+]

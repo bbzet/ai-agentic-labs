@@ -1,0 +1,38 @@
+{
+  "workflow": {
+    "category_ok": 9,
+    "priority_ok": 9,
+    "n": 10,
+    "total_mean": 30.386,
+    "total_median": 14.93,
+    "core_mean": 2.6025,
+    "core_median": 2.203,
+    "groq_calls": 10,
+    "tool_calls": 0,
+    "tickets_with_tool": 0,
+    "related": [],
+    "format_errors": 0,
+    "needs_review": [
+      "T-009"
+    ]
+  },
+  "agent": {
+    "category_ok": 9,
+    "priority_ok": 9,
+    "n": 10,
+    "total_mean": 21.803,
+    "total_median": 20.5,
+    "core_mean": 7.4502,
+    "core_median": 6.58,
+    "groq_calls": 20,
+    "tool_calls": 10,
+    "tickets_with_tool": 10,
+    "related": [
+      "T-002→H-002"
+    ],
+    "format_errors": 0,
+    "needs_review": [
+      "T-009"
+    ]
+  }
+}
